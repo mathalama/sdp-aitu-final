@@ -26,7 +26,6 @@ public class Course {
         this.maxStudents = builder.maxStudents;
     }
 
-    // Builder
     public static class Builder {
         private String id;
         private String title;
@@ -67,7 +66,6 @@ public class Course {
         }
     }
 
-    // Subject methods (Observer)
     public void addObserver(CourseObserver observer) {
         observers.add(observer);
     }

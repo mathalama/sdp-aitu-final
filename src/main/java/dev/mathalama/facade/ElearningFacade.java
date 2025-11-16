@@ -45,7 +45,6 @@ public class ElearningFacade {
         course.addLesson(lesson);
     }
 
-    // Strategy
     public double gradeStudent(String courseId,
                                String studentName,
                                double achieved,
@@ -60,7 +59,7 @@ public class ElearningFacade {
 
     public void sendCourseAnnouncement(String courseId, String message) {
         Course course = getCourseOrThrow(courseId);
-        course.announce(message); // для Observer
+        course.announce(message);
 
         for (Student s : course.getEnrolledStudents()) {
             notificationSender.send(s.getEmail(), message);

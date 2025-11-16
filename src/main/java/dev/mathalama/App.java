@@ -8,11 +8,10 @@ import dev.mathalama.strategy.*;
 public class App {
 
     public static void main(String[] args) {
-        Instructor MukhidenovDiyar = new Instructor("1", "Mukhidenov Diyar");
+        Instructor MukhidenovDiyar = new Instructor("1", "Mukhidenov Diyar", "Diyar.Mukhidenov@astanait.edu.kz");
         Student aikyn = new Student("2", "Aikyn Sagyntai", "aikyn@gmail.com");
         Student berdibek = new Student("3", "Amir Berdibek", "berdibek@gmail.com");
 
-        // Create Course
         Course OOP = new Course.Builder()
                 .id("1")
                 .title("Object-Oriented Programming")
@@ -23,7 +22,6 @@ public class App {
 
         LessonFactory video = new VideoLessonFactory();
 
-        // Create Lessons
         Lesson inheritance = video.createLesson(
                 "1",
                 "Inheritance Java",
@@ -43,8 +41,6 @@ public class App {
                 "2",
                 "Encapsulation",
                 "https://youtu.be/eboNNUADeIc?si=EqiyoDXHGL4N9z2f");
-
-
 
         ElearningFacade facade = ElearningFacade.createDefault();
         facade.registerCourse(OOP);
@@ -71,9 +67,6 @@ public class App {
 
         facade.sendCourseAnnouncement(OOP.getId(),
                 "New quiz available tomorrow at 14:00");
-
-
-
 
     }
 }
